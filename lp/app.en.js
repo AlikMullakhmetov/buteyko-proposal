@@ -35,6 +35,19 @@
   };
   const toneNav = () => nav.classList.toggle('on-dark', hero0.dataset.tone === 'dark' && innerWidth >= 900 && hero0.getBoundingClientRect().bottom > 80);
   picksEl.forEach((b, k) => b.addEventListener('click', () => showSlide(k)));
+  /* the block keeps the height of the longest caption, so the buttons do not jump when the slide changes */
+  const fitText = () => {
+    const probe = mText.cloneNode(false);
+    ['id', 'aria-live'].forEach((a) => probe.removeAttribute(a));
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + mText.offsetWidth + 'px';
+    mText.parentNode.appendChild(probe);
+    let h = 0;
+    mData.forEach((d) => { probe.textContent = d.text; h = Math.max(h, probe.offsetHeight); });
+    probe.remove();
+    mText.style.minHeight = h + 'px';
+  };
+  fitText(); addEventListener('resize', fitText);
   addEventListener('scroll', toneNav, { passive: true }); addEventListener('resize', toneNav);
   slidesEl.forEach((s) => { const im = $('img', s); im.loading = 'eager'; });
 
